@@ -552,6 +552,91 @@
         gap: 40px;
       }
     }
+
+    /* ===== MISSÃO VISÃO VALORES ===== */
+    #mvv {
+      padding: 96px 0;
+      background: var(--off-white);
+    }
+    .mvv-header {
+      text-align: center;
+      margin-bottom: 64px;
+    }
+    .mvv-header .section-subtitle {
+      margin: 0 auto;
+    }
+    .mvv-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px;
+    }
+    .mvv-card {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      padding: 40px 32px;
+      text-align: center;
+      box-shadow: var(--shadow-sm);
+      border-top: 4px solid transparent;
+      transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+    }
+    .mvv-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-lg);
+      border-color: var(--accent);
+    }
+    .mvv-icon {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--primary), var(--primary-light));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 24px;
+      font-size: 1.8rem;
+      color: var(--accent);
+    }
+    .mvv-card h3 {
+      font-size: 1.3rem;
+      color: var(--primary);
+      margin-bottom: 12px;
+    }
+    .mvv-card p {
+      font-size: 0.92rem;
+      color: var(--gray-600);
+      line-height: 1.75;
+    }
+    .valores-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+      margin-top: 48px;
+    }
+    .valor-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      box-shadow: var(--shadow-sm);
+    }
+    .valor-item i {
+      color: var(--accent);
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+    .valor-item span {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--gray-800);
+    }
+    @media (max-width: 768px) {
+      .mvv-grid {
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+    }
   </style>
 </head>
 <body>
@@ -658,6 +743,62 @@
             <i class="fa-solid fa-quote-left" aria-hidden="true"></i>
             <p>"Transformamos números em inteligência estratégica, para que nossos clientes possam focar no que realmente importa: o crescimento do seu negócio."</p>
           </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MISSÃO VISÃO VALORES -->
+  <section id="mvv" aria-labelledby="mvv-title">
+    <div class="container">
+      <div class="mvv-header fade-in">
+        <span class="section-tag">Nossa essência</span>
+        <h2 class="section-title" id="mvv-title">Missão, visão e valores</h2>
+        <p class="section-subtitle">Os princípios que guiam cada decisão e cada atendimento da Planejar Exata Contabilidade.</p>
+      </div>
+      <div class="mvv-grid">
+        <div class="mvv-card fade-in">
+          <div class="mvv-icon">
+            <i class="fa-solid fa-bullseye" aria-hidden="true"></i>
+          </div>
+          <h3>Missão</h3>
+          <p>Transformar números em inteligência estratégica, garantindo a conformidade legal e a saúde financeira dos nossos clientes para que eles possam focar no crescimento de seus negócios.</p>
+        </div>
+        <div class="mvv-card fade-in">
+          <div class="mvv-icon">
+            <i class="fa-solid fa-eye" aria-hidden="true"></i>
+          </div>
+          <h3>Visão</h3>
+          <p>Ser o parceiro estratégico de referência para pequenas e médias empresas na região, reconhecido pela inovação tecnológica e pela humanização dos processos contábeis até 2028.</p>
+        </div>
+        <div class="mvv-card fade-in">
+          <div class="mvv-icon">
+            <i class="fa-solid fa-gem" aria-hidden="true"></i>
+          </div>
+          <h3>Valores</h3>
+          <p>Ética e transparência, precisão no erro zero, proatividade na antecipação de cenários, inovação tecnológica e parceria genuína com cada cliente.</p>
+        </div>
+      </div>
+      <div class="valores-grid fade-in">
+        <div class="valor-item">
+          <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
+          <span>Ética e transparência</span>
+        </div>
+        <div class="valor-item">
+          <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+          <span>Precisão</span>
+        </div>
+        <div class="valor-item">
+          <i class="fa-solid fa-bolt" aria-hidden="true"></i>
+          <span>Proatividade</span>
+        </div>
+        <div class="valor-item">
+          <i class="fa-solid fa-lightbulb" aria-hidden="true"></i>
+          <span>Inovação</span>
+        </div>
+        <div class="valor-item">
+          <i class="fa-solid fa-handshake" aria-hidden="true"></i>
+          <span>Parceria</span>
         </div>
       </div>
     </div>

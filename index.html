@@ -241,20 +241,21 @@
     .nav-list a:focus::after {
       width: 100%;
     }
-    .nav-cta {
-      background: var(--primary) !important;
-      color: var(--white) !important;
+    .nav-list a.nav-cta {
+      background: var(--primary);
+      color: var(--white);
       padding: 9px 20px;
       border-radius: var(--radius);
       border: 2px solid var(--primary);
-      font-weight: 600 !important;
-      transition: background var(--transition), border-color var(--transition) !important;
+      font-weight: 600;
+      transition: background var(--transition), border-color var(--transition);
     }
-    .nav-cta::after { display: none !important; }
-    .nav-cta:hover, .nav-cta:focus {
-      background: var(--primary-dark) !important;
-      border-color: var(--primary-dark) !important;
-      color: var(--white) !important;
+    .nav-list a.nav-cta::after { display: none; }
+    .nav-list a.nav-cta:hover,
+    .nav-list a.nav-cta:focus {
+      background: var(--primary-dark);
+      border-color: var(--primary-dark);
+      color: var(--white);
     }
     /* Hamburger */
     .nav-toggle {
@@ -304,7 +305,7 @@
 <body>
 
   <!-- HEADER -->
-  <header id="header" role="banner">
+  <header id="header">
     <div class="container header-inner">
       <a href="#inicio" class="header-logo" aria-label="Planejar Exata Contabilidade — ir ao início">
         <img src="1776690003108_logo-removebg-preview.png" alt="Logo Planejar Exata Contabilidade">
@@ -335,24 +336,34 @@
   <script>
     // Header scroll shadow
     const header = document.getElementById('header');
-    window.addEventListener('scroll', () => {
-      header.classList.toggle('scrolled', window.scrollY > 10);
-    });
-
-    // Mobile hamburger
     const toggle = document.querySelector('.nav-toggle');
     const navList = document.getElementById('nav-list');
-    toggle.addEventListener('click', () => {
-      const open = navList.classList.toggle('open');
-      toggle.setAttribute('aria-expanded', open);
-    });
-    // Close nav on link click
-    navList.querySelectorAll('a').forEach(link => {
-      link.addEventListener('click', () => {
-        navList.classList.remove('open');
-        toggle.setAttribute('aria-expanded', 'false');
+
+    if (header) {
+      window.addEventListener('scroll', () => {
+        header.classList.toggle('scrolled', window.scrollY > 10);
       });
-    });
+    }
+
+    if (toggle && navList) {
+      toggle.addEventListener('click', () => {
+        const open = navList.classList.toggle('open');
+        toggle.setAttribute('aria-expanded', String(open));
+      });
+      navList.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => {
+          navList.classList.remove('open');
+          toggle.setAttribute('aria-expanded', 'false');
+        });
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && navList.classList.contains('open')) {
+          navList.classList.remove('open');
+          toggle.setAttribute('aria-expanded', 'false');
+          toggle.focus();
+        }
+      });
+    }
 
     // Intersection observer for fade-in animations
     const observer = new IntersectionObserver((entries) => {

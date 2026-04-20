@@ -9,6 +9,7 @@
   <meta name="author" content="Planejar Exata Contabilidade">
   <meta name="geo.region" content="BR-MT">
   <meta name="geo.placename" content="Juína, Mato Grosso">
+  <meta name="theme-color" content="#8B1515">
 
   <!-- Open Graph -->
   <meta property="og:type" content="website">
@@ -28,7 +29,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
 
   <!-- Font Awesome -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
 
   <style>
     /* ===== CSS VARIABLES ===== */
@@ -113,12 +114,13 @@
       transition: background var(--transition), color var(--transition), border-color var(--transition);
     }
     .btn-primary:hover, .btn-primary:focus {
-      background: var(--accent-light);
-      border-color: var(--accent-light);
+      background: var(--accent-dark);
+      border-color: var(--accent-dark);
       color: var(--primary-dark);
       outline: 2px solid var(--accent-dark);
       outline-offset: 2px;
     }
+    /* NOTE: Use only on dark/colored backgrounds. On white bg, white text is invisible. */
     .btn-outline {
       display: inline-flex;
       align-items: center;
@@ -149,6 +151,13 @@
     .fade-in.visible {
       opacity: 1;
       transform: translateY(0);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .fade-in {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
     }
   </style>
 </head>

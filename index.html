@@ -447,6 +447,111 @@
       .hero-actions { justify-content: center; }
       .hero-stats { justify-content: center; }
     }
+
+    /* ===== SOBRE ===== */
+    #sobre {
+      padding: 96px 0;
+      background: var(--white);
+    }
+    .sobre-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+    .sobre-visual {
+      position: relative;
+    }
+    .sobre-card {
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      border-radius: var(--radius-lg);
+      padding: 48px 40px;
+      color: var(--white);
+      position: relative;
+      overflow: hidden;
+    }
+    .sobre-card::before {
+      content: '';
+      position: absolute;
+      top: -30px;
+      right: -30px;
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      background: rgba(201,160,32,0.12);
+    }
+    .sobre-card-year {
+      font-family: var(--font-heading);
+      font-size: 5rem;
+      font-weight: 700;
+      color: var(--accent);
+      opacity: 0.3;
+      line-height: 1;
+      position: absolute;
+      bottom: 24px;
+      right: 32px;
+    }
+    .sobre-card-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: rgba(201,160,32,0.2);
+      border: 2px solid var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+      font-size: 1.4rem;
+      color: var(--accent);
+    }
+    .sobre-card h3 {
+      font-size: 1.5rem;
+      color: var(--white);
+      margin-bottom: 12px;
+    }
+    .sobre-card p {
+      font-size: 0.95rem;
+      color: rgba(255,255,255,0.8);
+      line-height: 1.7;
+    }
+    .sobre-content .section-subtitle {
+      max-width: 100%;
+      margin-bottom: 24px;
+    }
+    .sobre-text {
+      font-size: 1rem;
+      color: var(--gray-600);
+      line-height: 1.8;
+      margin-bottom: 16px;
+    }
+    .sobre-highlight {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      background: var(--off-white);
+      border-left: 4px solid var(--accent);
+      border-radius: 0 var(--radius) var(--radius) 0;
+      padding: 16px 20px;
+      margin-top: 24px;
+    }
+    .sobre-highlight i {
+      color: var(--accent);
+      font-size: 1.1rem;
+      margin-top: 2px;
+      flex-shrink: 0;
+    }
+    .sobre-highlight p {
+      font-size: 0.95rem;
+      color: var(--gray-800);
+      font-style: italic;
+      line-height: 1.6;
+    }
+    @media (max-width: 768px) {
+      .sobre-inner {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+    }
   </style>
 </head>
 <body>
@@ -518,6 +623,41 @@
       <div class="hero-visual" aria-hidden="true">
         <div class="hero-logo-wrap">
           <img src="1776690003108_logo-removebg-preview.png" alt="">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOBRE -->
+  <section id="sobre" aria-labelledby="sobre-title">
+    <div class="container">
+      <div class="sobre-inner">
+        <div class="sobre-visual fade-in">
+          <div class="sobre-card">
+            <div class="sobre-card-icon">
+              <i class="fa-solid fa-chart-line" aria-hidden="true"></i>
+            </div>
+            <h3>Nossa história</h3>
+            <p>Fundada em 2012 com o propósito de ser mais do que um escritório contábil — um parceiro estratégico que guia o empreendedor rumo ao sucesso.</p>
+            <div class="sobre-card-year" aria-hidden="true">2012</div>
+          </div>
+        </div>
+        <div class="sobre-content fade-in">
+          <span class="section-tag">Quem somos</span>
+          <h2 class="section-title" id="sobre-title">Uma contabilidade que pensa junto com você</h2>
+          <p class="sobre-text">
+            Desde 2012, a Planejar Exata Contabilidade nasceu com um propósito claro: auxiliar o empreendedor nas suas decisões de forma estratégica e analítica, focando em soluções financeiras com um diferencial marcante.
+          </p>
+          <p class="sobre-text">
+            Não nos limitamos a cuidar de impostos ou burocracias. Nossa abordagem é pegar na mão do empreendedor e guiá-lo ao sucesso, atuando nos mínimos detalhes para que cada decisão seja embasada em dados reais.
+          </p>
+          <p class="sobre-text">
+            Hoje, somos referência para pequenas e médias empresas da região de Juína-MT, unindo tecnologia, humanização e rigor técnico em cada atendimento.
+          </p>
+          <div class="sobre-highlight">
+            <i class="fa-solid fa-quote-left" aria-hidden="true"></i>
+            <p>"Transformamos números em inteligência estratégica, para que nossos clientes possam focar no que realmente importa: o crescimento do seu negócio."</p>
+          </div>
         </div>
       </div>
     </div>

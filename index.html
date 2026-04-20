@@ -637,6 +637,84 @@
         gap: 24px;
       }
     }
+
+    /* ===== SERVIÇOS ===== */
+    #servicos {
+      padding: 96px 0;
+      background: var(--white);
+    }
+    .servicos-header {
+      margin-bottom: 64px;
+    }
+    .servicos-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 32px;
+    }
+    .servico-card {
+      display: flex;
+      gap: 24px;
+      background: var(--white);
+      border: 1px solid var(--gray-200);
+      border-radius: var(--radius-lg);
+      padding: 36px 32px;
+      transition: border-color var(--transition), box-shadow var(--transition), transform var(--transition);
+    }
+    .servico-card:hover {
+      border-color: var(--accent);
+      box-shadow: var(--shadow-md);
+      transform: translateY(-4px);
+    }
+    .servico-icon {
+      width: 60px;
+      height: 60px;
+      border-radius: var(--radius);
+      background: linear-gradient(135deg, var(--primary), var(--primary-light));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+    .servico-body h3 {
+      font-size: 1.15rem;
+      color: var(--primary);
+      margin-bottom: 10px;
+    }
+    .servico-body p {
+      font-size: 0.92rem;
+      color: var(--gray-600);
+      line-height: 1.7;
+    }
+    .servico-body ul {
+      margin-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .servico-body ul li {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.85rem;
+      color: var(--gray-600);
+    }
+    .servico-body ul li i {
+      color: var(--accent);
+      font-size: 0.7rem;
+      flex-shrink: 0;
+    }
+    @media (max-width: 768px) {
+      .servicos-grid {
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+      .servico-card {
+        flex-direction: column;
+        gap: 16px;
+      }
+    }
   </style>
 </head>
 <body>
@@ -799,6 +877,79 @@
         <div class="valor-item">
           <i class="fa-solid fa-handshake" aria-hidden="true"></i>
           <span>Parceria</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVIÇOS -->
+  <section id="servicos" aria-labelledby="servicos-title">
+    <div class="container">
+      <div class="servicos-header fade-in">
+        <span class="section-tag">O que oferecemos</span>
+        <h2 class="section-title" id="servicos-title">Soluções completas para o seu negócio</h2>
+        <p class="section-subtitle">Da conformidade fiscal ao crescimento estratégico — estamos com você em cada etapa.</p>
+      </div>
+      <div class="servicos-grid">
+        <div class="servico-card fade-in">
+          <div class="servico-icon">
+            <i class="fa-solid fa-calculator" aria-hidden="true"></i>
+          </div>
+          <div class="servico-body">
+            <h3>Serviços de contabilidade</h3>
+            <p>Escrituração contábil completa, apuração de impostos e elaboração de demonstrativos financeiros com precisão e conformidade legal.</p>
+            <ul>
+              <li><i class="fa-solid fa-circle-dot" aria-hidden="true"></i> Escrituração fiscal e contábil</li>
+              <li><i class="fa-solid fa-circle-dot" aria-hidden="true"></i> Apuração de tributos</li>
+              <li><i class="fa-solid fa-circle-dot" aria-hidden="true"></i> Demonstrativos financeiros</li>
+              <li><i class="fa-solid fa-circle-dot" aria-hidden="true"></i> Folha de pagamento</li>
+            </ul>
+          </div>
+        </div>
+        <div class="servico-card fade-in">
+          <div class="servico-icon">
+            <i class="fa-solid fa-briefcase" aria-hidden="true"></i>
+          </div>
+          <div class="servico-body">
+            <h3>Assessoria contábil</h3>
+            <p>Orientação estratégica para tomada de decisões financeiras, planejamento tributário e estruturação empresarial focada em resultados.</p>
+            <ul>
+              <li><i class="fa-solid fa-circle-dot" aria-hidden="true"></i> Planejamento tributário</li>
+              <li><i class="fa-solid fa-circle-dot" aria-hidden="true"></i> Abertura e encerramento de empresas</li>
+              <li><i class="fa-solid fa-circle-dot" aria-hidden="true"></i> Análise de viabilidade econômica</li>
+              <li><i class="fa-solid fa-circle-dot" aria-hidden="true"></i> Consultoria financeira</li>
+            </ul>
+          </div>
+        </div>
+        <div class="servico-card fade-in">
+          <div class="servico-icon">
+            <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
+          </div>
+          <div class="servico-body">
+            <h3>Compliance</h3>
+            <p>Garantia de conformidade com a legislação vigente, reduzindo riscos fiscais e trabalhistas para a sua empresa operar com segurança.</p>
+            <ul>
+              <li><i class="fa-solid fa-circle-dot" aria-hidden="true"></i> Auditoria preventiva</li>
+              <li><i class="fa-solid fa-circle-dot" aria-hidden="true"></i> Adequação à LGPD</li>
+              <li><i class="fa-solid fa-circle-dot" aria-hidden="true"></i> Gestão de riscos fiscais</li>
+              <li><i class="fa-solid fa-circle-dot" aria-hidden="true"></i> Regularização de pendências</li>
+            </ul>
+          </div>
+        </div>
+        <div class="servico-card fade-in">
+          <div class="servico-icon">
+            <i class="fa-solid fa-desktop" aria-hidden="true"></i>
+          </div>
+          <div class="servico-body">
+            <h3>Software de gestão</h3>
+            <p>Tecnologia para desburocratizar o dia a dia da sua empresa, com sistemas de gestão integrados que facilitam o controle financeiro e operacional.</p>
+            <ul>
+              <li><i class="fa-solid fa-circle-dot" aria-hidden="true"></i> Implementação de sistemas ERP</li>
+              <li><i class="fa-solid fa-circle-dot" aria-hidden="true"></i> Emissão de notas fiscais</li>
+              <li><i class="fa-solid fa-circle-dot" aria-hidden="true"></i> Controle de estoque e vendas</li>
+              <li><i class="fa-solid fa-circle-dot" aria-hidden="true"></i> Relatórios gerenciais</li>
+            </ul>
+          </div>
         </div>
       </div>
     </div>

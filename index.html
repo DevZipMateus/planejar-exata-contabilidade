@@ -903,6 +903,133 @@
         gap: 40px;
       }
     }
+
+    /* ===== FOOTER INTERNO ===== */
+    #footer-interno {
+      background: var(--primary-dark);
+      padding: 56px 0 32px;
+      color: rgba(255,255,255,0.85);
+    }
+    .footer-inner {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr;
+      gap: 48px;
+      margin-bottom: 40px;
+    }
+    .footer-brand {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .footer-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .footer-logo img {
+      height: 48px;
+      width: 48px;
+      object-fit: contain;
+      border-radius: 50%;
+    }
+    .footer-logo-name {
+      font-family: var(--font-heading);
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--white);
+    }
+    .footer-logo-sub {
+      font-size: 0.65rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+    .footer-desc {
+      font-size: 0.88rem;
+      line-height: 1.7;
+      color: rgba(255,255,255,0.65);
+    }
+    .footer-cnpj {
+      font-size: 0.78rem;
+      color: rgba(255,255,255,0.4);
+    }
+    .footer-col h4 {
+      font-family: var(--font-heading);
+      font-size: 0.95rem;
+      color: var(--accent);
+      margin-bottom: 16px;
+      letter-spacing: 0.05em;
+    }
+    .footer-links {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .footer-links a {
+      font-size: 0.88rem;
+      color: rgba(255,255,255,0.65);
+      transition: color var(--transition);
+    }
+    .footer-links a:hover { color: var(--accent); }
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.1);
+      padding-top: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .footer-copyright {
+      font-size: 0.82rem;
+      color: rgba(255,255,255,0.45);
+    }
+    .footer-bottom-links {
+      display: flex;
+      gap: 20px;
+    }
+    .footer-bottom-links a {
+      font-size: 0.82rem;
+      color: rgba(255,255,255,0.45);
+      transition: color var(--transition);
+    }
+    .footer-bottom-links a:hover { color: var(--accent); }
+    @media (max-width: 768px) {
+      .footer-inner {
+        grid-template-columns: 1fr;
+        gap: 32px;
+      }
+      .footer-bottom {
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+
+    /* ===== WHATSAPP FLUTUANTE ===== */
+    .whatsapp-float {
+      position: fixed;
+      bottom: 28px;
+      right: 28px;
+      z-index: 999;
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: #25D366;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 16px rgba(37,211,102,0.4);
+      color: var(--white);
+      font-size: 1.6rem;
+      transition: background var(--transition), box-shadow var(--transition), transform var(--transition);
+    }
+    .whatsapp-float:hover, .whatsapp-float:focus {
+      background: #1ebe5d;
+      box-shadow: 0 6px 24px rgba(37,211,102,0.55);
+      transform: scale(1.05);
+      outline: 2px solid rgba(37,211,102,0.5);
+      outline-offset: 2px;
+    }
   </style>
 </head>
 <body>
@@ -1280,7 +1407,60 @@
     </div>
   </section>
 
-  <!-- CONTENT WILL BE ADDED IN SUBSEQUENT TASKS -->
+  <!-- FOOTER INTERNO -->
+  <footer id="footer-interno">
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <div class="footer-logo">
+            <img src="1776690003108_logo-removebg-preview.png" alt="Logo Planejar Exata Contabilidade">
+            <div>
+              <div class="footer-logo-name">Planejar Exata</div>
+              <div class="footer-logo-sub">Contabilidade</div>
+            </div>
+          </div>
+          <p class="footer-desc">Mais do que contabilidade, oferecemos direção para que sua empresa cresça com clareza, organização e resultados.</p>
+          <p class="footer-cnpj">CNPJ: 16.679.130/0001-32</p>
+        </div>
+        <div class="footer-col">
+          <h4>Navegação</h4>
+          <nav class="footer-links" aria-label="Links do rodapé">
+            <a href="#inicio">Início</a>
+            <a href="#sobre">Sobre nós</a>
+            <a href="#mvv">Missão e valores</a>
+            <a href="#servicos">Serviços</a>
+            <a href="#diferenciais">Diferenciais</a>
+            <a href="#contato">Contato</a>
+          </nav>
+        </div>
+        <div class="footer-col">
+          <h4>Contato</h4>
+          <div class="footer-links">
+            <a href="https://wa.me/556635663698" target="_blank" rel="noopener noreferrer">(66) 3566-3698</a>
+            <a href="mailto:manhani.marcia@gmail.com">manhani.marcia@gmail.com</a>
+            <span style="font-size:0.88rem;color:rgba(255,255,255,0.65);line-height:1.6;">Av. Londrina, 677 N — Sala 05<br>Juína — MT</span>
+            <span style="font-size:0.88rem;color:rgba(255,255,255,0.65);">Seg–Sex: 7h30–11h30 | 13h15–18h00</span>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p class="footer-copyright">© <span id="footer-year">2024</span> Planejar Exata Contabilidade. Todos os direitos reservados.</p>
+        <div class="footer-bottom-links">
+          <a href="https://www.instagram.com/reel/DLainiSx4Dx/?igsh=MXNxdTdtZHJidDVhdA==" target="_blank" rel="noopener noreferrer">Instagram</a>
+          <a href="https://wa.me/556635663698" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- WHATSAPP FLUTUANTE -->
+  <a href="https://wa.me/556635663698"
+     class="whatsapp-float"
+     target="_blank"
+     rel="noopener noreferrer"
+     aria-label="Falar com a Planejar Exata Contabilidade pelo WhatsApp">
+    <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+  </a>
 
   <div id="montesite-footer-badge"></div>
 
@@ -1321,6 +1501,10 @@
       entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
     }, { threshold: 0.1 });
     document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+    // Update footer year
+    const yearEl = document.getElementById('footer-year');
+    if (yearEl) yearEl.textContent = new Date().getFullYear();
   </script>
 
   <script src="https://vaabpicspdbolvutnscp.supabase.co/functions/v1/get-footer-iframe"></script>

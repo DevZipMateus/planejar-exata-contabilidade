@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Planejar Exata Contabilidade</title>
+  <meta name="description" content="Escritório de contabilidade em Juína-MT especializado em assessoria contábil, compliance e software de gestão para pequenas e médias empresas. Desde 2012.">
+  <meta name="robots" content="index, follow">
+  <meta name="author" content="Planejar Exata Contabilidade">
+  <meta name="geo.region" content="BR-MT">
+  <meta name="geo.placename" content="Juína, Mato Grosso">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Planejar Exata Contabilidade">
+  <meta property="og:description" content="Mais do que contabilidade, oferecemos direção para que sua empresa cresça com clareza, organização e resultados.">
+  <meta property="og:image" content="1776690003108_logo.jpeg">
+  <meta property="og:url" content="https://planejarexata.com.br">
+  <meta property="og:locale" content="pt_BR">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/jpeg" href="1776690003108_logo.jpeg">
+  <link rel="shortcut icon" href="1776690003108_logo.jpeg">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <style>
+    /* ===== CSS VARIABLES ===== */
+    :root {
+      --primary: #8B1515;
+      --primary-dark: #6B0F0F;
+      --primary-light: #A81C1C;
+      --accent: #C9A020;
+      --accent-light: #E0B830;
+      --accent-dark: #A88018;
+      --white: #FFFFFF;
+      --off-white: #F9F5F0;
+      --gray-100: #F5F5F5;
+      --gray-200: #E8E8E8;
+      --gray-600: #666666;
+      --gray-800: #333333;
+      --black: #1A1A1A;
+      --font-heading: 'Playfair Display', Georgia, serif;
+      --font-body: 'Inter', system-ui, sans-serif;
+      --shadow-sm: 0 2px 8px rgba(0,0,0,0.08);
+      --shadow-md: 0 4px 20px rgba(0,0,0,0.12);
+      --shadow-lg: 0 8px 40px rgba(0,0,0,0.16);
+      --radius: 8px;
+      --radius-lg: 16px;
+      --transition: 0.3s ease;
+      --header-h: 72px;
+    }
+
+    /* ===== RESET & BASE ===== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body {
+      font-family: var(--font-body);
+      color: var(--black);
+      background: var(--white);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    img { max-width: 100%; height: auto; display: block; }
+    a { text-decoration: none; color: inherit; }
+    ul { list-style: none; }
+    h1, h2, h3, h4 { font-family: var(--font-heading); line-height: 1.25; }
+
+    /* ===== UTILITIES ===== */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+    .section-tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 12px;
+    }
+    .section-title {
+      font-size: clamp(1.75rem, 3vw, 2.5rem);
+      color: var(--primary);
+      margin-bottom: 16px;
+    }
+    .section-subtitle {
+      font-size: 1.05rem;
+      color: var(--gray-600);
+      max-width: 620px;
+    }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--accent);
+      color: var(--primary-dark);
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 0.95rem;
+      padding: 14px 28px;
+      border-radius: var(--radius);
+      border: 2px solid var(--accent);
+      cursor: pointer;
+      transition: background var(--transition), color var(--transition), border-color var(--transition);
+    }
+    .btn-primary:hover, .btn-primary:focus {
+      background: var(--accent-light);
+      border-color: var(--accent-light);
+      color: var(--primary-dark);
+      outline: 2px solid var(--accent-dark);
+      outline-offset: 2px;
+    }
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: transparent;
+      color: var(--white);
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 0.95rem;
+      padding: 13px 28px;
+      border-radius: var(--radius);
+      border: 2px solid rgba(255,255,255,0.7);
+      cursor: pointer;
+      transition: background var(--transition), color var(--transition), border-color var(--transition);
+    }
+    .btn-outline:hover, .btn-outline:focus {
+      background: rgba(255,255,255,0.15);
+      border-color: var(--white);
+      color: var(--white);
+      outline: 2px solid rgba(255,255,255,0.5);
+      outline-offset: 2px;
+    }
+    .fade-in {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- CONTENT WILL BE ADDED IN SUBSEQUENT TASKS -->
+
+  <div id="montesite-footer-badge"></div>
+  <script src="https://vaabpicspdbolvutnscp.supabase.co/functions/v1/get-footer-iframe"></script>
+</body>
+</html>

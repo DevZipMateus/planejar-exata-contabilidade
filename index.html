@@ -715,6 +715,86 @@
         gap: 16px;
       }
     }
+
+    /* ===== DIFERENCIAIS ===== */
+    #diferenciais {
+      padding: 96px 0;
+      background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%);
+      position: relative;
+      overflow: hidden;
+    }
+    #diferenciais::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23C9A020' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+      pointer-events: none;
+    }
+    .diferenciais-inner {
+      position: relative;
+      z-index: 1;
+    }
+    .diferenciais-header {
+      text-align: center;
+      margin-bottom: 64px;
+    }
+    .diferenciais-header .section-title { color: var(--white); }
+    .diferenciais-header .section-subtitle { color: rgba(255,255,255,0.75); margin: 0 auto; }
+    .diferenciais-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+    .diferencial-card {
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(201,160,32,0.25);
+      border-radius: var(--radius-lg);
+      padding: 36px 28px;
+      text-align: center;
+      transition: background var(--transition), border-color var(--transition), transform var(--transition);
+    }
+    .diferencial-card:hover {
+      background: rgba(255,255,255,0.12);
+      border-color: rgba(201,160,32,0.6);
+      transform: translateY(-4px);
+    }
+    .diferencial-icon {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: rgba(201,160,32,0.15);
+      border: 2px solid var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 20px;
+      font-size: 1.5rem;
+      color: var(--accent);
+    }
+    .diferencial-card h3 {
+      font-size: 1.1rem;
+      color: var(--white);
+      margin-bottom: 12px;
+    }
+    .diferencial-card p {
+      font-size: 0.88rem;
+      color: rgba(255,255,255,0.7);
+      line-height: 1.7;
+    }
+    .diferenciais-cta {
+      text-align: center;
+      margin-top: 56px;
+    }
+    @media (max-width: 900px) {
+      .diferenciais-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+    @media (max-width: 560px) {
+      .diferenciais-grid {
+        grid-template-columns: 1fr;
+      }
+    }
   </style>
 </head>
 <body>
@@ -951,6 +1031,66 @@
             </ul>
           </div>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DIFERENCIAIS -->
+  <section id="diferenciais" aria-labelledby="diferenciais-title">
+    <div class="container diferenciais-inner">
+      <div class="diferenciais-header fade-in">
+        <span class="section-tag">Por que nos escolher</span>
+        <h2 class="section-title" id="diferenciais-title">O que nos torna diferentes</h2>
+        <p class="section-subtitle">Não somos apenas prestadores de serviço — somos aliados no crescimento do seu negócio.</p>
+      </div>
+      <div class="diferenciais-grid">
+        <div class="diferencial-card fade-in">
+          <div class="diferencial-icon">
+            <i class="fa-solid fa-brain" aria-hidden="true"></i>
+          </div>
+          <h3>Inteligência estratégica</h3>
+          <p>Transformamos dados contábeis em informação estratégica para você tomar decisões com mais segurança e clareza.</p>
+        </div>
+        <div class="diferencial-card fade-in">
+          <div class="diferencial-icon">
+            <i class="fa-solid fa-clock" aria-hidden="true"></i>
+          </div>
+          <h3>Pontualidade e precisão</h3>
+          <p>Compromisso com prazos e zero tolerância a erros. Sua empresa em dia com todas as obrigações fiscais e trabalhistas.</p>
+        </div>
+        <div class="diferencial-card fade-in">
+          <div class="diferencial-icon">
+            <i class="fa-solid fa-magnifying-glass-chart" aria-hidden="true"></i>
+          </div>
+          <h3>Atenção aos detalhes</h3>
+          <p>Cuidamos dos mínimos detalhes do seu negócio, não apenas dos impostos — porque cada detalhe pode impactar o resultado.</p>
+        </div>
+        <div class="diferencial-card fade-in">
+          <div class="diferencial-icon">
+            <i class="fa-solid fa-microchip" aria-hidden="true"></i>
+          </div>
+          <h3>Tecnologia aplicada</h3>
+          <p>Utilizamos ferramentas modernas para desburocratizar processos, aumentar a eficiência e oferecer mais transparência no atendimento.</p>
+        </div>
+        <div class="diferencial-card fade-in">
+          <div class="diferencial-icon">
+            <i class="fa-solid fa-user-tie" aria-hidden="true"></i>
+          </div>
+          <h3>Atendimento humanizado</h3>
+          <p>Cada cliente recebe atenção personalizada. Aqui você não é um número — é um parceiro com quem construímos resultados juntos.</p>
+        </div>
+        <div class="diferencial-card fade-in">
+          <div class="diferencial-icon">
+            <i class="fa-solid fa-map-location-dot" aria-hidden="true"></i>
+          </div>
+          <h3>Presença regional</h3>
+          <p>Conhecemos profundamente o mercado de Juína-MT e região, oferecendo consultoria com contexto local e expertise nacional.</p>
+        </div>
+      </div>
+      <div class="diferenciais-cta fade-in">
+        <a href="https://wa.me/556635663698" class="btn-primary" target="_blank" rel="noopener noreferrer">
+          <i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Quero ser parceiro da Planejar Exata
+        </a>
       </div>
     </div>
   </section>

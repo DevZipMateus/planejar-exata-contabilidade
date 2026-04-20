@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://planejarexata.com.br/sitemap.xml

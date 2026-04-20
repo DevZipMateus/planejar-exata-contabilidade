@@ -305,42 +305,45 @@
     #inicio {
       min-height: 100vh;
       padding-top: var(--header-h);
-      background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 50%, var(--primary-light) 100%);
+      background-image: url('https://images.unsplash.com/photo-CjV322K-pdA?auto=format&fit=crop&w=1920&q=80');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
       display: flex;
       align-items: center;
       position: relative;
       overflow: hidden;
     }
+    /* Dark overlay — replaces red gradient */
     #inicio::before {
       content: '';
       position: absolute;
-      top: -40%;
-      right: -20%;
-      width: 600px;
-      height: 600px;
-      border-radius: 50%;
-      border: 2px solid rgba(201,160,32,0.15);
+      inset: 0;
+      background: linear-gradient(135deg, rgba(10,10,20,0.75) 0%, rgba(20,10,10,0.65) 100%);
       pointer-events: none;
+      z-index: 0;
     }
     #inicio::after {
       content: '';
       position: absolute;
-      bottom: -30%;
-      left: -15%;
-      width: 500px;
-      height: 500px;
-      border-radius: 50%;
-      border: 1px solid rgba(201,160,32,0.1);
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 120px;
+      background: linear-gradient(to bottom, transparent, rgba(0,0,0,0.3));
       pointer-events: none;
+      z-index: 0;
     }
     .hero-inner {
       position: relative;
       z-index: 1;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 64px;
+      display: flex;
+      flex-direction: column;
       align-items: center;
-      padding: 80px 0;
+      text-align: center;
+      padding: 100px 0 80px;
+      max-width: 860px;
+      margin: 0 auto;
     }
     .hero-badge {
       display: inline-flex;
@@ -437,13 +440,8 @@
       filter: drop-shadow(0 8px 32px rgba(0,0,0,0.4));
     }
     @media (max-width: 900px) {
-      .hero-inner {
-        grid-template-columns: 1fr;
-        text-align: center;
-        gap: 40px;
-        padding: 60px 0;
-      }
-      .hero-visual { display: none; }
+      #inicio { background-attachment: scroll; }
+      .hero-inner { padding: 60px 0; }
       .hero-actions { justify-content: center; }
       .hero-stats { justify-content: center; }
     }
@@ -451,7 +449,9 @@
     /* ===== SOBRE ===== */
     #sobre {
       padding: 96px 0;
-      background: var(--white);
+      background-image: linear-gradient(rgba(255,255,255,0.93), rgba(255,255,255,0.93)), url('https://images.unsplash.com/photo-eVoEN_VNA1w?auto=format&fit=crop&w=1920&q=80');
+      background-size: cover;
+      background-position: center top;
     }
     .sobre-inner {
       display: grid;
@@ -556,7 +556,9 @@
     /* ===== MISSÃO VISÃO VALORES ===== */
     #mvv {
       padding: 96px 0;
-      background: var(--off-white);
+      background-image: linear-gradient(rgba(249,245,240,0.93), rgba(249,245,240,0.93)), url('https://images.unsplash.com/photo--6LEDthF1AI?auto=format&fit=crop&w=1920&q=80');
+      background-size: cover;
+      background-position: center;
     }
     .mvv-header {
       text-align: center;
@@ -641,7 +643,9 @@
     /* ===== SERVIÇOS ===== */
     #servicos {
       padding: 96px 0;
-      background: var(--white);
+      background-image: linear-gradient(rgba(255,255,255,0.95), rgba(255,255,255,0.95)), url('https://images.unsplash.com/photo-i1Ov6Irqego?auto=format&fit=crop&w=1920&q=80');
+      background-size: cover;
+      background-position: center;
     }
     .servicos-header {
       margin-bottom: 64px;
@@ -719,7 +723,10 @@
     /* ===== DIFERENCIAIS ===== */
     #diferenciais {
       padding: 96px 0;
-      background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%);
+      background-image: linear-gradient(rgba(15,5,5,0.78), rgba(15,5,5,0.78)), url('https://images.unsplash.com/photo-wpejgPX8XfI?auto=format&fit=crop&w=1920&q=80');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
       position: relative;
       overflow: hidden;
     }
@@ -800,7 +807,9 @@
     /* ===== CONTATO ===== */
     #contato {
       padding: 96px 0;
-      background: var(--off-white);
+      background-image: linear-gradient(rgba(249,245,240,0.94), rgba(249,245,240,0.94)), url('https://images.unsplash.com/photo-SG9s_FsZv3s?auto=format&fit=crop&w=1920&q=80');
+      background-size: cover;
+      background-position: center;
     }
     .contato-inner {
       display: grid;
@@ -1038,10 +1047,6 @@
     <div class="container header-inner">
       <a href="#inicio" class="header-logo" aria-label="Planejar Exata Contabilidade — ir ao início">
         <img src="1776690003108_logo-removebg-preview.png" alt="Logo Planejar Exata Contabilidade">
-        <div class="header-logo-text">
-          <span class="header-logo-name">Planejar Exata</span>
-          <span class="header-logo-sub">Contabilidade</span>
-        </div>
       </a>
       <button class="nav-toggle" aria-expanded="false" aria-controls="nav-list" aria-label="Abrir menu de navegação">
         <span></span><span></span><span></span>
@@ -1095,11 +1100,6 @@
             <div class="hero-stat-num">100%</div>
             <div class="hero-stat-label">Comprometidos</div>
           </div>
-        </div>
-      </div>
-      <div class="hero-visual" aria-hidden="true">
-        <div class="hero-logo-wrap">
-          <img src="1776690003108_logo-removebg-preview.png" alt="">
         </div>
       </div>
     </div>
@@ -1413,10 +1413,6 @@
         <div class="footer-brand">
           <div class="footer-logo">
             <img src="1776690003108_logo-removebg-preview.png" alt="Logo Planejar Exata Contabilidade" width="48" height="48">
-            <div>
-              <div class="footer-logo-name">Planejar Exata</div>
-              <div class="footer-logo-sub">Contabilidade</div>
-            </div>
           </div>
           <p class="footer-desc">Mais do que contabilidade, oferecemos direção para que sua empresa cresça com clareza, organização e resultados.</p>
           <p class="footer-cnpj">CNPJ: 16.679.130/0001-32</p>

@@ -159,13 +159,208 @@
         transition: none;
       }
     }
+
+    /* ===== HEADER ===== */
+    #header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      height: var(--header-h);
+      background: var(--white);
+      box-shadow: var(--shadow-sm);
+      transition: box-shadow var(--transition);
+    }
+    #header.scrolled {
+      box-shadow: var(--shadow-md);
+    }
+    .header-inner {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .header-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .header-logo img {
+      height: 52px;
+      width: 52px;
+      object-fit: contain;
+      border-radius: 50%;
+    }
+    .header-logo-text {
+      display: flex;
+      flex-direction: column;
+    }
+    .header-logo-name {
+      font-family: var(--font-heading);
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--primary);
+      line-height: 1.1;
+    }
+    .header-logo-sub {
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent-dark);
+    }
+    .nav-list {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+    }
+    .nav-list a {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--gray-800);
+      position: relative;
+      padding-bottom: 4px;
+      transition: color var(--transition);
+    }
+    .nav-list a::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--accent);
+      transition: width var(--transition);
+    }
+    .nav-list a:hover,
+    .nav-list a:focus {
+      color: var(--primary);
+    }
+    .nav-list a:hover::after,
+    .nav-list a:focus::after {
+      width: 100%;
+    }
+    .nav-cta {
+      background: var(--primary) !important;
+      color: var(--white) !important;
+      padding: 9px 20px;
+      border-radius: var(--radius);
+      border: 2px solid var(--primary);
+      font-weight: 600 !important;
+      transition: background var(--transition), border-color var(--transition) !important;
+    }
+    .nav-cta::after { display: none !important; }
+    .nav-cta:hover, .nav-cta:focus {
+      background: var(--primary-dark) !important;
+      border-color: var(--primary-dark) !important;
+      color: var(--white) !important;
+    }
+    /* Hamburger */
+    .nav-toggle {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 4px;
+    }
+    .nav-toggle span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: var(--primary);
+      border-radius: 2px;
+      transition: transform var(--transition), opacity var(--transition);
+    }
+    .nav-toggle[aria-expanded="true"] span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .nav-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+    .nav-toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+    @media (max-width: 768px) {
+      .nav-toggle { display: flex; }
+      .nav-list {
+        display: none;
+        position: absolute;
+        top: var(--header-h);
+        left: 0;
+        right: 0;
+        background: var(--white);
+        flex-direction: column;
+        gap: 0;
+        box-shadow: var(--shadow-md);
+        padding: 16px 0;
+      }
+      .nav-list.open { display: flex; }
+      .nav-list a {
+        padding: 12px 24px;
+        width: 100%;
+      }
+      .nav-list a::after { display: none; }
+      .nav-cta { margin: 8px 24px; width: calc(100% - 48px); text-align: center; justify-content: center; }
+    }
   </style>
 </head>
 <body>
 
+  <!-- HEADER -->
+  <header id="header" role="banner">
+    <div class="container header-inner">
+      <a href="#inicio" class="header-logo" aria-label="Planejar Exata Contabilidade — ir ao início">
+        <img src="1776690003108_logo-removebg-preview.png" alt="Logo Planejar Exata Contabilidade">
+        <div class="header-logo-text">
+          <span class="header-logo-name">Planejar Exata</span>
+          <span class="header-logo-sub">Contabilidade</span>
+        </div>
+      </a>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="nav-list" aria-label="Abrir menu de navegação">
+        <span></span><span></span><span></span>
+      </button>
+      <nav aria-label="Menu principal">
+        <ul class="nav-list" id="nav-list" role="list">
+          <li><a href="#sobre">Sobre</a></li>
+          <li><a href="#servicos">Serviços</a></li>
+          <li><a href="#diferenciais">Diferenciais</a></li>
+          <li><a href="#contato">Contato</a></li>
+          <li><a href="https://wa.me/556635663698" class="nav-cta" target="_blank" rel="noopener noreferrer">Fale conosco</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
   <!-- CONTENT WILL BE ADDED IN SUBSEQUENT TASKS -->
 
   <div id="montesite-footer-badge"></div>
+
+  <script>
+    // Header scroll shadow
+    const header = document.getElementById('header');
+    window.addEventListener('scroll', () => {
+      header.classList.toggle('scrolled', window.scrollY > 10);
+    });
+
+    // Mobile hamburger
+    const toggle = document.querySelector('.nav-toggle');
+    const navList = document.getElementById('nav-list');
+    toggle.addEventListener('click', () => {
+      const open = navList.classList.toggle('open');
+      toggle.setAttribute('aria-expanded', open);
+    });
+    // Close nav on link click
+    navList.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        navList.classList.remove('open');
+        toggle.setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    // Intersection observer for fade-in animations
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+  </script>
+
   <script src="https://vaabpicspdbolvutnscp.supabase.co/functions/v1/get-footer-iframe"></script>
 </body>
 </html>

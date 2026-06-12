@@ -55,7 +55,7 @@
       --radius: 8px;
       --radius-lg: 16px;
       --transition: 0.3s ease;
-      --header-h: 72px;
+      --header-h: 92px;
     }
 
     /* ===== RESET & BASE ===== */
@@ -143,17 +143,74 @@
       outline: 2px solid rgba(255,255,255,0.5);
       outline-offset: 2px;
     }
+    /* ===== ANIMATION SYSTEM ===== */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(32px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeLeft {
+      from { opacity: 0; transform: translateX(-40px); }
+      to   { opacity: 1; transform: translateX(0); }
+    }
+    @keyframes fadeRight {
+      from { opacity: 0; transform: translateX(40px); }
+      to   { opacity: 1; transform: translateX(0); }
+    }
+    @keyframes scaleIn {
+      from { opacity: 0; transform: scale(0.82); }
+      to   { opacity: 1; transform: scale(1); }
+    }
+    @keyframes floatBadge {
+      0%, 100% { transform: translateY(0); }
+      50%       { transform: translateY(-5px); }
+    }
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 4px 16px rgba(37,211,102,0.4); }
+      50%       { box-shadow: 0 6px 28px rgba(37,211,102,0.75); }
+    }
+    @keyframes statCountUp {
+      from { opacity: 0; transform: translateY(12px) scale(0.9); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
     .fade-in {
       opacity: 0;
-      transform: translateY(24px);
-      transition: opacity 0.6s ease, transform 0.6s ease;
+      transform: translateY(32px);
+      transition: opacity 0.65s cubic-bezier(0.22,1,0.36,1), transform 0.65s cubic-bezier(0.22,1,0.36,1);
     }
     .fade-in.visible {
       opacity: 1;
       transform: translateY(0);
     }
+    .slide-left {
+      opacity: 0;
+      transform: translateX(-40px);
+      transition: opacity 0.65s cubic-bezier(0.22,1,0.36,1), transform 0.65s cubic-bezier(0.22,1,0.36,1);
+    }
+    .slide-left.visible { opacity: 1; transform: translateX(0); }
+    .slide-right {
+      opacity: 0;
+      transform: translateX(40px);
+      transition: opacity 0.65s cubic-bezier(0.22,1,0.36,1), transform 0.65s cubic-bezier(0.22,1,0.36,1);
+    }
+    .slide-right.visible { opacity: 1; transform: translateX(0); }
+    .scale-in {
+      opacity: 0;
+      transform: scale(0.82);
+      transition: opacity 0.55s cubic-bezier(0.22,1,0.36,1), transform 0.55s cubic-bezier(0.22,1,0.36,1);
+    }
+    .scale-in.visible { opacity: 1; transform: scale(1); }
+
+    /* Stagger delays */
+    .stagger-1 { transition-delay: 0.05s !important; }
+    .stagger-2 { transition-delay: 0.13s !important; }
+    .stagger-3 { transition-delay: 0.21s !important; }
+    .stagger-4 { transition-delay: 0.29s !important; }
+    .stagger-5 { transition-delay: 0.37s !important; }
+    .stagger-6 { transition-delay: 0.45s !important; }
+
     @media (prefers-reduced-motion: reduce) {
-      .fade-in {
+      .fade-in, .slide-left, .slide-right, .scale-in {
         opacity: 1;
         transform: none;
         transition: none;
@@ -187,8 +244,8 @@
       gap: 12px;
     }
     .header-logo img {
-      height: 52px;
-      width: 52px;
+      height: 72px;
+      width: 72px;
       object-fit: contain;
       border-radius: 50%;
     }
@@ -363,11 +420,13 @@
     .hero-actions {
       display: flex;
       flex-wrap: wrap;
+      justify-content: center;
       gap: 16px;
       margin-bottom: 48px;
     }
     .hero-stats {
       display: flex;
+      justify-content: center;
       gap: 40px;
     }
     .hero-stat {
@@ -390,10 +449,21 @@
       background: rgba(255,255,255,0.2);
       align-self: stretch;
     }
+    .hero-badge {
+      animation: floatBadge 3.5s ease-in-out infinite;
+    }
+    .hero-stat-num {
+      animation: statCountUp 0.7s cubic-bezier(0.22,1,0.36,1) both;
+    }
     @media (max-width: 900px) {
       .hero-inner { padding: 60px 0; }
-      .hero-actions { justify-content: center; }
-      .hero-stats { justify-content: center; }
+    }
+    @media (max-width: 560px) {
+      .hero-inner { padding: 48px 0; }
+      .hero-actions { flex-direction: column; align-items: center; }
+      .hero-actions a { width: 100%; justify-content: center; text-align: center; }
+      .hero-stats { gap: 20px; flex-wrap: wrap; }
+      .hero-divider { display: none; }
     }
 
     /* ===== SOBRE ===== */
@@ -879,8 +949,8 @@
       gap: 12px;
     }
     .footer-logo img {
-      height: 48px;
-      width: 48px;
+      height: 72px;
+      width: 72px;
       object-fit: contain;
       border-radius: 50%;
     }
@@ -1134,6 +1204,7 @@
       color: var(--white);
       font-size: 1.6rem;
       transition: background var(--transition), box-shadow var(--transition);
+      animation: pulseGlow 2.5s ease-in-out infinite;
     }
     .whatsapp-float:hover, .whatsapp-float:focus {
       background: #1ebe5d;
@@ -1156,11 +1227,13 @@
       </button>
       <nav aria-label="Menu principal">
         <ul class="nav-list" id="nav-list" role="list">
-          <li><a href="#sobre">Sobre</a></li>
+          <li><a href="#inicio">Início</a></li>
           <li><a href="#servicos">Serviços</a></li>
+          <li><a href="#diferenciais">Diferenciais</a></li>
           <li><a href="#depoimentos">Depoimentos</a></li>
+          <li><a href="#sobre">Sobre</a></li>
           <li><a href="#contato">Contato</a></li>
-          <li><a href="https://wa.me/556635663698" class="nav-cta" target="_blank" rel="noopener noreferrer">Fale conosco</a></li>
+          <li><a href="https://wa.me/5566984034846" class="nav-cta" target="_blank" rel="noopener noreferrer">Fale conosco</a></li>
         </ul>
       </nav>
     </div>
@@ -1178,11 +1251,11 @@
           Contabilidade estratégica para empresas que querem <span>crescer com segurança</span>
         </h1>
         <h2 class="hero-subtitle">
-          Há mais de 14 anos ajudando pequenas e médias empresas de Juína-MT a pagar menos imposto, evitar multas e tomar decisões com clareza.
+          Analisamos sua empresa para identificar oportunidades tributárias dentro da lei, com responsabilidade, clareza e segurança.
         </h2>
         <div class="hero-actions">
-          <a href="https://wa.me/556635663698" class="btn-primary" target="_blank" rel="noopener noreferrer">
-            <i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Falar com especialista
+          <a href="https://wa.me/5566984034846" class="btn-primary" target="_blank" rel="noopener noreferrer">
+            <i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Quero organizar meus impostos
           </a>
           <a href="#servicos" class="btn-outline">
             <i class="fa-solid fa-arrow-down" aria-hidden="true"></i> Ver serviços
@@ -1217,28 +1290,28 @@
         <p class="section-subtitle">Muitos empresários perdem dinheiro todo mês sem saber. Veja se você se identifica:</p>
       </div>
       <div class="problema-grid">
-        <div class="problema-card fade-in">
+        <div class="problema-card fade-in stagger-1">
           <div class="problema-icon">
             <i class="fa-solid fa-file-invoice-dollar" aria-hidden="true"></i>
           </div>
           <h3>Imposto alto demais</h3>
           <p>Sem planejamento tributário, sua empresa paga mais do que é obrigada por lei.</p>
         </div>
-        <div class="problema-card fade-in">
+        <div class="problema-card fade-in stagger-2">
           <div class="problema-icon">
             <i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i>
           </div>
           <h3>Medo de fiscalização</h3>
           <p>Multas e autuações que surgem do nada por erros que poderiam ter sido evitados.</p>
         </div>
-        <div class="problema-card fade-in">
+        <div class="problema-card fade-in stagger-3">
           <div class="problema-icon">
             <i class="fa-solid fa-clock" aria-hidden="true"></i>
           </div>
           <h3>Tempo perdido com burocracia</h3>
           <p>Horas gastas com obrigações fiscais que deveriam ser investidas no seu negócio.</p>
         </div>
-        <div class="problema-card fade-in">
+        <div class="problema-card fade-in stagger-4">
           <div class="problema-icon">
             <i class="fa-solid fa-chart-line" aria-hidden="true"></i>
           </div>
@@ -1247,7 +1320,7 @@
         </div>
       </div>
       <div class="problema-cta fade-in">
-        <a href="https://wa.me/556635663698" class="btn-primary" target="_blank" rel="noopener noreferrer">
+        <a href="https://wa.me/5566984034846" class="btn-primary" target="_blank" rel="noopener noreferrer">
           <i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Resolva isso agora
         </a>
       </div>
@@ -1263,7 +1336,7 @@
         <p class="section-subtitle">Da abertura da empresa ao planejamento tributário — cuidamos de tudo para você focar no que importa: crescer.</p>
       </div>
       <div class="servicos-grid">
-        <div class="servico-card fade-in">
+        <div class="servico-card slide-left stagger-1">
           <div class="servico-icon">
             <i class="fa-solid fa-calculator" aria-hidden="true"></i>
           </div>
@@ -1278,7 +1351,7 @@
             </ul>
           </div>
         </div>
-        <div class="servico-card fade-in">
+        <div class="servico-card slide-right stagger-2">
           <div class="servico-icon">
             <i class="fa-solid fa-briefcase" aria-hidden="true"></i>
           </div>
@@ -1293,7 +1366,7 @@
             </ul>
           </div>
         </div>
-        <div class="servico-card fade-in">
+        <div class="servico-card slide-left stagger-3">
           <div class="servico-icon">
             <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
           </div>
@@ -1308,7 +1381,7 @@
             </ul>
           </div>
         </div>
-        <div class="servico-card fade-in">
+        <div class="servico-card slide-right stagger-4">
           <div class="servico-icon">
             <i class="fa-solid fa-desktop" aria-hidden="true"></i>
           </div>
@@ -1337,42 +1410,42 @@
           <p class="section-subtitle">Não somos apenas prestadores de serviço — somos aliados no crescimento do seu negócio.</p>
         </div>
         <div class="diferenciais-grid">
-          <div class="diferencial-card fade-in">
+          <div class="diferencial-card scale-in stagger-1">
             <div class="diferencial-icon">
               <i class="fa-solid fa-brain" aria-hidden="true"></i>
             </div>
             <h3>Inteligência estratégica</h3>
             <p>Transformamos dados contábeis em informação estratégica para você tomar decisões com mais segurança e clareza.</p>
           </div>
-          <div class="diferencial-card fade-in">
+          <div class="diferencial-card scale-in stagger-2">
             <div class="diferencial-icon">
               <i class="fa-solid fa-clock" aria-hidden="true"></i>
             </div>
             <h3>Pontualidade e precisão</h3>
             <p>Compromisso com prazos e zero tolerância a erros. Sua empresa em dia com todas as obrigações fiscais e trabalhistas.</p>
           </div>
-          <div class="diferencial-card fade-in">
+          <div class="diferencial-card scale-in stagger-3">
             <div class="diferencial-icon">
               <i class="fa-solid fa-magnifying-glass-chart" aria-hidden="true"></i>
             </div>
             <h3>Atenção aos detalhes</h3>
             <p>Cuidamos dos mínimos detalhes do seu negócio, não apenas dos impostos — porque cada detalhe pode impactar o resultado.</p>
           </div>
-          <div class="diferencial-card fade-in">
+          <div class="diferencial-card scale-in stagger-4">
             <div class="diferencial-icon">
               <i class="fa-solid fa-microchip" aria-hidden="true"></i>
             </div>
             <h3>Tecnologia aplicada</h3>
             <p>Utilizamos ferramentas modernas para desburocratizar processos, aumentar a eficiência e oferecer mais transparência no atendimento.</p>
           </div>
-          <div class="diferencial-card fade-in">
+          <div class="diferencial-card scale-in stagger-5">
             <div class="diferencial-icon">
               <i class="fa-solid fa-user-tie" aria-hidden="true"></i>
             </div>
             <h3>Atendimento humanizado</h3>
             <p>Cada cliente recebe atenção personalizada. Aqui você não é um número — é um parceiro com quem construímos resultados juntos.</p>
           </div>
-          <div class="diferencial-card fade-in">
+          <div class="diferencial-card scale-in stagger-6">
             <div class="diferencial-icon">
               <i class="fa-solid fa-map-location-dot" aria-hidden="true"></i>
             </div>
@@ -1381,7 +1454,7 @@
           </div>
         </div>
         <div class="diferenciais-cta fade-in">
-          <a href="https://wa.me/556635663698" class="btn-primary" target="_blank" rel="noopener noreferrer">
+          <a href="https://wa.me/5566984034846" class="btn-primary" target="_blank" rel="noopener noreferrer">
             <i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Quero ser parceiro da Planejar Exata
           </a>
         </div>
@@ -1398,7 +1471,7 @@
         <p class="section-subtitle">Avaliações reais de clientes no Google</p>
       </div>
       <div class="depoimentos-grid">
-        <div class="depoimento-card fade-in">
+        <div class="depoimento-card fade-in stagger-1">
           <div class="depoimento-stars" aria-label="5 estrelas">
             <i class="fa-solid fa-star" aria-hidden="true"></i>
             <i class="fa-solid fa-star" aria-hidden="true"></i>
@@ -1412,7 +1485,7 @@
             <span>via Google Reviews</span>
           </div>
         </div>
-        <div class="depoimento-card fade-in">
+        <div class="depoimento-card fade-in stagger-2">
           <div class="depoimento-stars" aria-label="5 estrelas">
             <i class="fa-solid fa-star" aria-hidden="true"></i>
             <i class="fa-solid fa-star" aria-hidden="true"></i>
@@ -1426,7 +1499,7 @@
             <span>via Google Reviews</span>
           </div>
         </div>
-        <div class="depoimento-card fade-in">
+        <div class="depoimento-card fade-in stagger-3">
           <div class="depoimento-stars" aria-label="5 estrelas">
             <i class="fa-solid fa-star" aria-hidden="true"></i>
             <i class="fa-solid fa-star" aria-hidden="true"></i>
@@ -1440,7 +1513,7 @@
             <span>via Google Reviews</span>
           </div>
         </div>
-        <div class="depoimento-card fade-in">
+        <div class="depoimento-card fade-in stagger-4">
           <div class="depoimento-stars" aria-label="5 estrelas">
             <i class="fa-solid fa-star" aria-hidden="true"></i>
             <i class="fa-solid fa-star" aria-hidden="true"></i>
@@ -1462,7 +1535,7 @@
   <section id="sobre" aria-labelledby="sobre-title">
     <div class="container">
       <div class="sobre-inner">
-        <div class="sobre-visual fade-in">
+        <div class="sobre-visual slide-left">
           <div class="sobre-card">
             <div class="sobre-card-icon">
               <i class="fa-solid fa-chart-line" aria-hidden="true"></i>
@@ -1472,7 +1545,7 @@
             <div class="sobre-card-year" aria-hidden="true">2012</div>
           </div>
         </div>
-        <div class="sobre-content fade-in">
+        <div class="sobre-content slide-right">
           <span class="section-tag">Quem somos</span>
           <h2 class="section-title" id="sobre-title">Uma contabilidade que pensa junto com você</h2>
           <p class="sobre-text">
@@ -1502,21 +1575,21 @@
         <p class="section-subtitle">Os princípios que guiam cada decisão e cada atendimento da Planejar Exata Contabilidade.</p>
       </div>
       <div class="mvv-grid">
-        <div class="mvv-card fade-in">
+        <div class="mvv-card scale-in stagger-1">
           <div class="mvv-icon">
             <i class="fa-solid fa-bullseye" aria-hidden="true"></i>
           </div>
           <h3>Missão</h3>
           <p>Transformar números em inteligência estratégica, garantindo a conformidade legal e a saúde financeira dos nossos clientes para que eles possam focar no crescimento de seus negócios.</p>
         </div>
-        <div class="mvv-card fade-in">
+        <div class="mvv-card scale-in stagger-2">
           <div class="mvv-icon">
             <i class="fa-solid fa-eye" aria-hidden="true"></i>
           </div>
           <h3>Visão</h3>
           <p>Ser o parceiro estratégico de referência para pequenas e médias empresas na região, reconhecido pela inovação tecnológica e pela humanização dos processos contábeis até 2028.</p>
         </div>
-        <div class="mvv-card fade-in">
+        <div class="mvv-card scale-in stagger-3">
           <div class="mvv-icon">
             <i class="fa-solid fa-gem" aria-hidden="true"></i>
           </div>
@@ -1555,7 +1628,7 @@
       <div class="cta-final-inner fade-in">
         <h2 class="cta-final-title" id="cta-final-title">Pronto para pagar menos imposto e crescer com segurança?</h2>
         <p class="cta-final-sub">Fale agora com um especialista da Planejar Exata. Atendimento sem compromisso.</p>
-        <a href="https://wa.me/556635663698" class="btn-primary cta-final-btn" target="_blank" rel="noopener noreferrer">
+        <a href="https://wa.me/5566984034846" class="btn-primary cta-final-btn" target="_blank" rel="noopener noreferrer">
           <i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Fale com um especialista agora
         </a>
       </div>
@@ -1588,7 +1661,7 @@
               </div>
               <div class="contato-item-body">
                 <strong>Telefone / WhatsApp</strong>
-                <a href="https://wa.me/556635663698" target="_blank" rel="noopener noreferrer">(66) 3566-3698</a>
+                <a href="https://wa.me/5566984034846" target="_blank" rel="noopener noreferrer">(66) 98403-4846</a>
               </div>
             </div>
             <div class="contato-item">
@@ -1614,7 +1687,7 @@
             <a href="https://www.instagram.com/reel/DLainiSx4Dx/?igsh=MXNxdTdtZHJidDVhdA==" class="social-link" target="_blank" rel="noopener noreferrer" aria-label="Instagram da Planejar Exata Contabilidade">
               <i class="fa-brands fa-instagram" aria-hidden="true"></i>
             </a>
-            <a href="https://wa.me/556635663698" class="social-link" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp da Planejar Exata Contabilidade">
+            <a href="https://wa.me/5566984034846" class="social-link" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp da Planejar Exata Contabilidade">
               <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
             </a>
           </div>
@@ -1642,9 +1715,9 @@
     <div class="container">
       <div class="footer-inner">
         <div class="footer-brand">
-          <div class="footer-logo">
-            <img src="1776690003108_logo-removebg-preview.png" alt="Logo Planejar Exata Contabilidade" width="48" height="48">
-          </div>
+          <a href="#inicio" class="footer-logo" aria-label="Planejar Exata Contabilidade — ir ao início">
+            <img src="1776690003108_logo-removebg-preview.png" alt="Logo Planejar Exata Contabilidade" width="72" height="72">
+          </a>
           <p class="footer-desc">Contabilidade estratégica para empresas que querem crescer com segurança. Há mais de 14 anos em Juína-MT.</p>
           <p class="footer-cnpj">CNPJ: 16.679.130/0001-32</p>
         </div>
@@ -1662,7 +1735,7 @@
         <div class="footer-col">
           <h4>Contato</h4>
           <div class="footer-links">
-            <a href="https://wa.me/556635663698" target="_blank" rel="noopener noreferrer">(66) 3566-3698</a>
+            <a href="https://wa.me/5566984034846" target="_blank" rel="noopener noreferrer">(66) 98403-4846</a>
             <a href="mailto:manhani.marcia@gmail.com">manhani.marcia@gmail.com</a>
             <span style="font-size:0.88rem;color:rgba(255,255,255,0.65);line-height:1.6;">Av. Londrina, 677 N — Sala 05<br>Juína — MT</span>
             <span style="font-size:0.88rem;color:rgba(255,255,255,0.65);">Seg–Sex: 7h30–11h30 | 13h15–18h00</span>
@@ -1673,14 +1746,14 @@
         <p class="footer-copyright">© <span id="footer-year">2024</span> Planejar Exata Contabilidade. Todos os direitos reservados.</p>
         <div class="footer-bottom-links">
           <a href="https://www.instagram.com/reel/DLainiSx4Dx/?igsh=MXNxdTdtZHJidDVhdA==" target="_blank" rel="noopener noreferrer">Instagram</a>
-          <a href="https://wa.me/556635663698" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+          <a href="https://wa.me/5566984034846" target="_blank" rel="noopener noreferrer">WhatsApp</a>
         </div>
       </div>
     </div>
   </footer>
 
   <!-- WHATSAPP FLUTUANTE -->
-  <a href="https://wa.me/556635663698"
+  <a href="https://wa.me/5566984034846"
      class="whatsapp-float"
      target="_blank"
      rel="noopener noreferrer"
@@ -1722,11 +1795,11 @@
       });
     }
 
-    // Intersection observer for fade-in animations
+    // Intersection observer for scroll animations
     const observer = new IntersectionObserver((entries) => {
-      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
-    }, { threshold: 0.1 });
-    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.fade-in, .slide-left, .slide-right, .scale-in').forEach(el => observer.observe(el));
 
     // Update footer year
     const yearEl = document.getElementById('footer-year');
